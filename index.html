@@ -28,7 +28,7 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:hidden;overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6;overflow-x:hidden;
   transition:background .5s var(--ease),color .5s var(--ease)}
 img{display:block;max-width:100%}
@@ -314,18 +314,14 @@ footer{background:#5e67e6;color:#fff;position:relative;z-index:1;padding-block:3
   .two,.cs{grid-template-columns:1fr}
   .t3{order:-1}
   .stage{height:450px}
-  .jc{height:680px}
-  .jcard{grid-template-columns:1fr;grid-template-rows:170px 1fr;gap:14px;padding:16px}
+  .jc{height:700px}
+  .jcard{grid-template-columns:1fr;grid-template-rows:clamp(170px,32vw,250px) 1fr;gap:14px;padding:16px}
   .jph{order:-1}
+  .jcard:has(.jph.whole){grid-template-rows:clamp(260px,62vw,340px) 1fr}
+  .jph.whole img{object-fit:contain!important}
   .jtx{padding:4px}
   .jtx p{font-size:.94rem}
   .c-photo{max-width:280px}
-}
-@media (max-width:760px){
-  .nl{display:none}
-  .n-menu{display:grid}
-  .n-full{padding-left:14px;gap:0}
-  .nav.mini:hover .n-full,.nav.mini:focus-within .n-full{padding-left:14px}
   .h-row{grid-template-columns:1fr;justify-items:center;text-align:center;gap:26px}
   .h-photo{order:-1;width:min(62vw,260px)}
   .h-left,.h-right{justify-self:center;margin-top:0}
@@ -333,6 +329,17 @@ footer{background:#5e67e6;color:#fff;position:relative;z-index:1;padding-block:3
   .h-right{transform:translateY(30px);margin-top:-14px}
   .h-word{font-size:clamp(4rem,22vw,7rem)}
   .h-sub{text-align:center;margin:.8em auto 0}
+  .hero{padding-block:120px 110px}
+  .f-top{grid-template-columns:1fr 1fr}
+  .f-top>div:first-child{grid-column:1/-1}
+}
+@media (max-width:760px){
+  .nl{display:none}
+  .n-menu{display:grid}
+  .n-full{padding-left:14px;gap:0}
+  .nav.mini:hover .n-full,.nav.mini:focus-within .n-full{padding-left:14px}
+  .hero{padding-top:100px}
+  .h-photo{width:min(54vw,240px)}
   .hi-c{width:84px;height:84px;left:-34px;bottom:-34px}
   .hi-in>span{font-size:1.8rem}
   .grid3{grid-template-columns:1fr}
@@ -340,6 +347,13 @@ footer{background:#5e67e6;color:#fff;position:relative;z-index:1;padding-block:3
   .f-top{grid-template-columns:1fr}
   .rc{width:260px;margin-left:-130px}
   .stage{perspective:1000px}
+}
+/* phones: a taller toolkit stage so the twelve icons have room to fan out above the head */
+@media (max-width:560px){
+  .headstage{aspect-ratio:4/5;--ts:42px;border-radius:22px}
+  .headsvg{width:72%}
+  .beamsvg{left:25%;width:50%;bottom:31%;height:46%}
+  .app span{width:76px;margin:4px 0 0 calc((var(--ts) - 76px)/2);font-size:.58rem}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
@@ -558,13 +572,13 @@ var SERVICES=[
  {t:'Content & copy',items:['Copywriting for ads, posts and websites','Scriptwriting','Performance creatives made in-house','Video editing and design with DaVinci Resolve, After Effects, Photoshop and Canva']},
  {t:'PR & positioning',items:['PR content and media outreach','Website copy, design and positioning','Brand positioning','Competitive analysis','Event promotions']}
 ];
-// img: '' shows a placeholder; later set e.g. 'photos/clarity.jpg'. fit:'contain' shows the whole image (for certificates); pos sets which part stays in frame
+// img: '' shows a placeholder; later set e.g. 'photos/clarity.jpg'. fit:'contain' shows the whole image (for certificates); pos sets which part stays in frame; whole:true shows the whole photo on phones and tablets
 var CAREER=[
  {t:'Droneverse Aviation',r:'Senior Executive - Marketing',d:'Sep 2025 – Sep 2026',p:'I built the marketing function here from scratch: Meta Ads and social campaigns, creatives, PR, CRM and lead workflows, reporting, and website updates and SEO. My work on the website got me Employee of the Month.',big:'3.3X',sm:'ROAS on Meta Ads',img:'Droneverse.jpeg'},
  {t:'Quale Infotech',r:'Business Analyst',d:'Jun – Sep 2025',p:'A client-facing role on AI automation projects for several clients. I gathered requirements, analysed workflows, put together PRDs and FRDs, worked with developers to turn them into deliverables, and presented progress to clients.',big:'AI',sm:'automation, across clients',img:'Quale%20Infotech.jpeg'},
  {t:'Clarity App',r:'Marketing & Operations Intern',d:'Apr – Jun 2025',p:'Improved early-user activation by optimising onboarding touchpoints, then ran community-led campaigns that increased retention for new sign-ups.',big:'Retention',sm:'up for new sign-ups',img:'clarity-cropped.jpeg'},
  {t:'Tripple One Solution',r:'Marketing Intern',d:'Mar – Apr 2025',p:'A one-month internship. I studied 5+ market players, which fed into a campaign repositioning, and made promotional content to help more people know the brand.',big:'~20%',sm:'engagement lift',img:'Tripple%20one.png',fit:'contain'},
- {t:'Gargi College, DU',r:'B.Sc. Physical Science with Chemistry',d:'2022 – 2025',p:'Social Media Manager for Zenith Association (Gargi College), and PR Head at CDF Gargi: communications, media outreach and event promotions.',big:'PR',sm:'Head, CDF Gargi',img:'College.jpeg',pos:'50% 0%'},
+ {t:'Gargi College, DU',r:'B.Sc. Physical Science with Chemistry',d:'2022 – 2025',p:'Social Media Manager for Zenith Association (Gargi College), and PR Head at CDF Gargi: communications, media outreach and event promotions.',big:'PR',sm:'Head, CDF Gargi',img:'College.jpeg',pos:'50% 0%',whole:true},
  {t:'CDF Gargi',r:'Project Navjeevan · Transpreneur Accelerator',d:'College',p:'As Sub-Head of Project Navjeevan, I led marketing and outreach for 10+ small businesses. Through CDF India\'s Transformation Career Progression Fellowship, five of us helped an LGBTQ+ entrepreneur grow their business: social media, a website, and stalls across Delhi markets and DU colleges.',big:'~60%',sm:'revenue growth for the entrepreneur',img:'CDF.jpeg'}
 ];
 var RESULTS=[
@@ -736,7 +750,7 @@ function Ring(stage,ring,html,o){
 (function(){var st=$('#careerStage'),n=CAREER.length,cur=0,x0=null;
   var cards=CAREER.map(function(c){var d=document.createElement('article');d.className='jcard';
     d.innerHTML='<div class="jtx"><span class="date">'+esc(c.d)+'</span><h3>'+esc(c.t)+'</h3><div class="role">'+esc(c.r)+'</div><p>'+esc(c.p)+'</p><div class="big">'+esc(c.big)+'<small>'+esc(c.sm)+'</small></div><div class="jbar"><i></i></div></div>'+
-      '<div class="ph jph">'+(c.img?'<img src="'+esc(c.img)+'" alt="'+esc(c.t)+'" style="'+(c.fit?'object-fit:'+esc(c.fit)+';':'')+(c.pos?'object-position:'+esc(c.pos):'')+'">':'<span class="empty">'+ICON+'Add photo</span>')+'</div>';
+      '<div class="ph jph'+(c.whole?' whole':'')+'">'+(c.img?'<img src="'+esc(c.img)+'" alt="'+esc(c.t)+'" style="'+(c.fit?'object-fit:'+esc(c.fit)+';':'')+(c.pos?'object-position:'+esc(c.pos):'')+'">':'<span class="empty">'+ICON+'Add photo</span>')+'</div>';
     st.appendChild(d);return d});
   function show(){cards.forEach(function(d,i){var o=((i-cur)%n+n+n/2)%n-n/2;
     d.style.setProperty('--o',o);d.classList.toggle('on',o===0);d.classList.toggle('far',Math.abs(o)>1);d.setAttribute('aria-hidden',o!==0)})}
