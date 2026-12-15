@@ -243,7 +243,7 @@ body.fine.moved .cd,body.fine.moved .cr{opacity:1}
 .drawn .gl{stroke-dashoffset:0}
 
 /* toolkit: head + popping apps */
-.headstage{position:relative;max-width:920px;margin:20px auto 0;aspect-ratio:16/11;--ts:clamp(46px,8.2vw,82px);background:#000;color:#fff;border-radius:28px}
+.headstage{position:relative;max-width:920px;margin:20px auto 0;aspect-ratio:16/11;--ts:clamp(40px,7vw,72px);background:#000;color:#fff;border-radius:28px}
 .headsvg{position:absolute;left:50%;bottom:0;width:46%;height:auto;transform:translateX(-50%);cursor:pointer;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 16%);mask-image:linear-gradient(to bottom,transparent 0,#000 16%);-webkit-user-select:none;user-select:none}
 .beamsvg{position:absolute;left:30%;width:40%;bottom:34%;height:50%;pointer-events:none}
 .app{position:absolute;width:var(--ts);margin:calc(var(--ts)/-2) 0 0 calc(var(--ts)/-2);text-align:center;transition:transform .6s cubic-bezier(.3,1.5,.5,1),opacity .4s,left .7s cubic-bezier(.3,1.3,.5,1),top .7s cubic-bezier(.3,1.3,.5,1);animation:bob 4s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.4s)}
@@ -355,6 +355,7 @@ footer{background:#5e67e6;color:#fff;position:relative;z-index:1;padding-block:3
   .beamsvg{left:25%;width:50%;bottom:31%;height:46%}
   .app span{width:76px;margin:4px 0 0 calc((var(--ts) - 76px)/2);font-size:.58rem}
 }
+@media (max-width:400px){.headstage{--ts:36px}.app span{line-height:1.1}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
   html{scroll-behavior:auto}
@@ -487,7 +488,7 @@ footer{background:#5e67e6;color:#fff;position:relative;z-index:1;padding-block:3
 <section class="sec wrap" id="tools">
   <div class="two" style="align-items:end">
     <h2 data-rv>Inside my head</h2>
-    <p class="lead" data-rv style="margin:0">Scroll here and the tools come out. Click the head to shuffle them back in.</p>
+    <p class="lead" data-rv style="margin:0">The tools I work with every day, and the list keeps growing.</p>
   </div>
   <div class="headstage" id="headstage">
     <svg class="beamsvg" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="beam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" class="spot" stop-opacity=".4"/><stop offset="1" class="spot" stop-opacity="0"/></linearGradient></defs><path d="M95 200L10 0H290L205 200Z" fill="url(#beam)"/></svg>
@@ -499,7 +500,7 @@ footer{background:#5e67e6;color:#fff;position:relative;z-index:1;padding-block:3
 <!-- ===================== PROOF & SKILLS ===================== -->
 <section class="sec wrap" id="proof">
   <h2 data-rv>Certificates &amp; skills</h2>
-  <p class="lead" data-rv>Hover the cards to stop the spin, and move across the sphere to steer it.</p>
+  <p class="lead" data-rv>What I've earned and what I bring to the table. I'm still learning, so there's more on the way.</p>
   <div class="cs">
     <div class="stage" id="certStage"><div class="ring" id="certRing"></div></div>
     <div class="sphere" id="sphere" role="list" aria-label="Skills"></div>
@@ -608,7 +609,11 @@ var TOOLS=[
  ['Excel','<img src="logos/excel.svg" alt="">','#fff'],
  ['PowerPoint','<img src="logos/powerpoint.svg" alt="">','#fff'],
  ['Notion','<img src="logos/notion.svg" alt="">','#fff'],
- ['Jira','<img src="logos/jira.svg" alt="">','#fff']
+ ['Jira','<img src="logos/jira.svg" alt="">','#fff'],
+ ['ChatGPT','<img src="logos/chatgpt.svg" alt="">','#fff'],
+ ['Claude','<img src="logos/claude.svg" alt="">','#fff'],
+ ['Gemini','<img src="logos/gemini.svg" alt="">','#fff'],
+ ['Perplexity','<img src="logos/perplexity.svg" alt="">','#fff']
 ];
 var SKILLS=['Performance marketing','Meta Ads','Audience segmentation','CPL & ROAS tracking','A/B testing','Lead generation','Copywriting','Scriptwriting','Content calendars','Content strategy','Brand positioning','PR','Website positioning','Video editing','Reporting'];
 var FAQ=[
@@ -653,9 +658,16 @@ $$('[data-photo]').forEach(function(el){var src=PHOTOS[el.dataset.photo]||'',alt
   if(src)el.innerHTML=rv?'<img class="base" src="'+esc(src)+'" alt="'+alt+'"><img class="col" src="'+esc(src)+'" alt="" aria-hidden="true">':'<img src="'+esc(src)+'" alt="'+alt+'">';
   else el.innerHTML=(rv?'<i class="base"></i><i class="col"></i>':'')+'<span class="empty">'+ICON+esc(el.dataset.label||'Add photo')+'</span>';
   if(!rv)return;
-  if(!fine){el.classList.add('nowc');return}
-  el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect();el.style.setProperty('--x',(e.clientX-r.left)+'px');el.style.setProperty('--y',(e.clientY-r.top)+'px')});
-  el.addEventListener('pointerleave',function(){el.style.setProperty('--x','-300px');el.style.setProperty('--y','-300px')})});
+  function at(x,y){var r=el.getBoundingClientRect();el.style.setProperty('--x',(x-r.left)+'px');el.style.setProperty('--y',(y-r.top)+'px')}
+  function off(){el.style.setProperty('--x','-300px');el.style.setProperty('--y','-300px')}
+  el.addEventListener('pointermove',function(e){if(e.pointerType!=='touch')at(e.clientX,e.clientY)});
+  el.addEventListener('pointerleave',function(e){if(e.pointerType!=='touch')off()});
+  // touch screens: colour follows the finger while it is on the photo, then fades back to B&W
+  var tt;function tch(e){var t=e.touches[0];if(!t)return;clearTimeout(tt);at(t.clientX,t.clientY)}
+  el.addEventListener('touchstart',tch,{passive:true});
+  el.addEventListener('touchmove',tch,{passive:true});
+  el.addEventListener('touchend',function(){clearTimeout(tt);tt=setTimeout(off,700)},{passive:true});
+  el.addEventListener('touchcancel',function(){clearTimeout(tt);tt=setTimeout(off,700)},{passive:true})});
 
 // ---------- theme ----------
 $('#themeBtn').onclick=function(){var t=document.documentElement.dataset.theme==='dark'?'light':'dark';
@@ -782,10 +794,15 @@ sp.addEventListener('pointerleave',function(){sx=0;sy=0});
 
 // ---------- head + popping tools ----------
 var hs=$('#headstage'),apps=[];
-function place(){var n=TOOLS.length,out=8,inn=n-out;
-  apps.forEach(function(a,i){var row=i<out?0:1,k=row?i-out:i,cnt=row?inn:out;
-    var ang=(14+(152*(cnt===1?.5:k/(cnt-1))))*Math.PI/180,rx=row?.27:.43,ry=row?.30:.50;
-    a.style.left=(100*(.5+rx*Math.cos(ang)))+'%';a.style.top=(100*(.5-ry*Math.sin(ang)+.1))+'%'})}
+// tools fan out over three arcs above the head: [tiles on arc, x-radius, y-radius, start°, end°]; the last arc takes the rest
+var ARCS=[[7,.45,.47,6,174],[6,.31,.31,14,166],[0,.16,.15,30,150]];
+function place(){var i0=0;
+  if(hs.clientWidth<560){var cols=4;apps.forEach(function(a,i){var c=i%cols,row=Math.floor(i/cols),e=Math.abs(c-(cols-1)/2)/((cols-1)/2);
+      a.style.left=(100*(.13+.74*c/(cols-1)))+'%';a.style.top=(100*(.085+.165*row+.02*e*e))+'%'});return}
+  ARCS.forEach(function(r,ri){var cnt=ri===ARCS.length-1?apps.length-i0:Math.min(r[0],apps.length-i0);
+    for(var k=0;k<cnt;k++){var a=apps[i0+k],ang=(r[3]+(r[4]-r[3])*(cnt===1?.5:k/(cnt-1)))*Math.PI/180;
+      a.style.left=(100*(.5+r[1]*Math.cos(ang)))+'%';a.style.top=(100*(.5-r[2]*Math.sin(ang)+.1))+'%'}
+    i0+=cnt})}
 TOOLS.forEach(function(t,i){var a=document.createElement('div');a.className='app hid';a.style.cssText='--c:'+t[2]+';--i:'+i;
   a.innerHTML='<b>'+t[1]+'</b><span style="color:#fff">'+esc(t[0])+'</span>';hs.appendChild(a);apps.push(a)});
 $('#toolsText').textContent='Tools: '+TOOLS.map(function(t){return t[0]}).join(', ')+'.';
